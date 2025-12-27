@@ -1,13 +1,30 @@
 import "dotenv/config";
 import { prisma } from "./db";
+import express from "express";
 
-async function main() {
-  console.log("Connecting to database...");
+const app = express();
+app.use(express.json());
 
+app.get("/", (req, res) => {
+  res.send("hi from root");
+});
+
+app.post("/posts", async (req, res) => {
+  const { title, content } = req.body;
+
+  const posts = await prisma.post.create({
+    data: {
+      title,
+      content,
+    },
+  });
+
+  return res.status(200).json({ posts });
+});
+
+app.get("/posts", async (req, res) => {
   const posts = await prisma.post.findMany();
-  console.log("Posts:", posts);
+  return res.json({ posts });
+});
 
-  await prisma.$disconnect();
-}
-
-main().catch(console.error);
+app.listen(3003);

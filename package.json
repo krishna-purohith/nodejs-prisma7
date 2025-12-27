@@ -5,14 +5,14 @@
   "scripts": {
     "dev": "ts-node src/index.ts",
     "build": "prisma generate && tsc",
-    "start": "node dist/index.js",
-    "prisma:generate": "prisma generate",
-    "db:push": "prisma db push"
+    "start": "node dist/index.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
-    "dotenv": "^17.2.3"
+    "@types/express": "5.0.6",
+    "dotenv": "^17.2.3",
+    "express": "5.2.1"
   },
   "devDependencies": {
     "@types/node": "^20",
